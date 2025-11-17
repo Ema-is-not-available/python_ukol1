@@ -17,7 +17,6 @@ class Property:
     def __init__(self, locality):
         self.locality = locality
 
-
 # TŘÍDA ESTATE (POZEMEK)
 # Potomek třídy Property
 # Atributy:
