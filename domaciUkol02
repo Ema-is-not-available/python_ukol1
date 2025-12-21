@@ -1,0 +1,55 @@
+# 1. ČÁST
+import requests  #umožnuje posilat vysledky na API
+
+#vezmu si vstup od uživatele
+ico = input("Zadej IČO: ")
+print("IČO je: ", ico)
+
+#poslání požadavku na ARES API
+response = requests.get("https://ares.gov.cz/ekonomicke-subjekty-v-be/rest/ekonomicke-subjekty/" + ico)
+
+#převadim odpoved na JSON
+data = response.json()
+
+nazev_firmy = data["obchodniJmeno"]
+
+#adresa sídla jako text
+adresa = data["sidlo"]["textovaAdresa"]
+
+adresa_uprava = adresa.replace(",", ", ")
+
+print("Název firmy: ", nazev_firmy)
+print("Adresa sídla: ", adresa_uprava)
+
+#2.ČÁST
+#vstup od uživatele
+nazev = input("Zadej název firmy nebo jeho část: ")
+print("Vyhledání firem obsahující: ", nazev)
+
+#JSON jako odpověď a odesilám JSON
+import requests
+headers = {"accept": "application/json", "Content-type": "application/json"}
+
+# text napsany ve formatu JSON, proměná data ma byt řetězec ne slovník
+data = '{"obchodniJmeno": "' + nazev + '"}'
+
+#odeslání POST požadavku
+response = requests.post("https://ares.gov.cz/ekonomicke-subjekty-v-be/rest/ekonomicke-subjekty/vyhledat", headers = headers, data = data)
+
+#převadim odpoved na JSON
+vysledek = response.json()
+
+#vypis nalezených stejných názvů
+pocet = vysledek["pocetCelkem"]
+print("Počet nalezených názvů je: ", pocet)
+
+#seznam nalezených názvů
+subjekty = vysledek["ekonomickeSubjekty"]
+
+#cyklus pro vypsaní každého nalezeného názvu
+for subjekt in subjekty:
+    obchodni_jmeno = subjekt["obchodniJmeno"]
+    ico = subjekt["ico"]
+    print(obchodni_jmeno + ", " + ico)
+
+
